@@ -9,6 +9,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://docs.google.com" crossorigin>
+  <link rel="preconnect" href="https://drive.google.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.simpleicons.org">
   <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -108,6 +112,11 @@
       transition:.2s ease;
     }
     .nav a:hover{background:#fff;color:var(--text)}
+    .nav a.is-active{
+      background:#fff;
+      color:var(--text);
+      box-shadow:0 4px 12px rgba(82,61,97,.10);
+    }
     .nav-cta{
       text-decoration:none;
       padding:9px 15px;
@@ -404,7 +413,7 @@
       justify-content:center;
       gap:10px;
       margin-top:14px;
-      animation:heroReveal .7s .56s cubic-bezier(.16,1,.3,1) both;
+      animation:heroReveal .52s .27s cubic-bezier(.22,1,.36,1) both;
     }
     .hero-btn{
       display:inline-flex;
@@ -1030,12 +1039,94 @@
     .commercial{
       margin:18px auto 0;
       max-width:900px;
-      padding:17px 20px;
+      padding:20px 24px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
       text-align:center;
+      background:linear-gradient(135deg,#fff0f6,#f3eeff);
+      border:1px solid rgba(255,145,184,.28);
+    }
+    .commercial-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 12px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--pink),var(--purple));
+      color:#fff;
+      font-size:.7rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .commercial-title{
       font-family:"Mali";
       font-weight:800;
-      font-size:clamp(1.05rem,2.6vw,1.35rem);
-      background:linear-gradient(135deg,#fff1f6,#f2eeff);
+      font-size:clamp(1.06rem,2.4vw,1.32rem);
+      color:var(--text);
+    }
+    .commercial-sub{
+      font-size:.82rem;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    /* Commission Workflow 4-Step Strip */
+    .workflow-grid{
+      max-width:960px;
+      margin:0 auto 30px;
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:14px;
+    }
+    .workflow-step{
+      padding:18px 16px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(255,255,255,.92);
+      border-radius:22px;
+      box-shadow:0 12px 30px rgba(92,70,110,.08);
+      transition:transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease;
+    }
+    .workflow-step:hover{
+      transform:translateY(-3px);
+      box-shadow:0 16px 36px rgba(92,70,110,.13);
+    }
+    .workflow-num{
+      width:32px;
+      height:32px;
+      border-radius:11px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--pink-2),var(--purple-2));
+      color:#7c4e74;
+      font-family:"Mali";
+      font-weight:800;
+      font-size:.82rem;
+    }
+    .workflow-step strong{
+      font-family:"Mali";
+      font-size:.98rem;
+      color:var(--text);
+      line-height:1.35;
+    }
+    .workflow-step span{
+      font-size:.8rem;
+      color:var(--muted);
+      line-height:1.55;
+    }
+    @media (max-width:900px){
+      .workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    }
+    @media (max-width:520px){
+      .workflow-grid{grid-template-columns:1fr;gap:10px}
+      .workflow-step{flex-direction:row;align-items:flex-start;gap:12px;padding:15px}
+      .workflow-num{flex:0 0 32px}
+      .workflow-step-body{display:flex;flex-direction:column;gap:3px}
     }
 
     .review-track-wrap{position:relative}
@@ -1119,25 +1210,71 @@
     .contact-link{
       text-decoration:none;
       display:flex;align-items:center;justify-content:space-between;
-      padding:13px 14px;border-radius:17px;
-      background:white;border:1px solid var(--line);
-      transition:.18s ease;
+      padding:12px 15px;border-radius:18px;
+      background:rgba(255,255,255,.92);border:1px solid var(--line);
+      box-shadow:0 6px 16px rgba(82,61,97,.04);
+      transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease, border-color .2s ease, background .2s ease;
     }
-    .contact-link:hover{transform:translateX(3px)}
-    .contact-left{display:flex;align-items:center;gap:10px;font-weight:700}
-    .contact-left img{width:22px;height:22px}
-    .contact-arrow{color:#ad9ab9;font-weight:900}
+    .contact-link:hover{
+      transform:translateX(4px);
+      background:#fff;
+      border-color:rgba(255,145,184,.36);
+      box-shadow:0 10px 24px rgba(92,70,110,.10);
+    }
+    .contact-left{display:flex;align-items:center;gap:12px;font-weight:700}
+    .contact-icon-box{
+      width:38px;
+      height:38px;
+      flex:0 0 38px;
+      border-radius:13px;
+      display:grid;
+      place-items:center;
+      background:#f7f4fb;
+      border:1px solid rgba(92,70,110,.06);
+    }
+    .contact-icon-box[data-platform="facebook"]{background:#eef5ff;border-color:rgba(24,119,242,.12)}
+    .contact-icon-box[data-platform="instagram"]{background:#fff0f4;border-color:rgba(228,64,95,.14)}
+    .contact-icon-box[data-platform="tiktok"]{background:#f3f2f6;border-color:rgba(17,17,17,.10)}
+    .contact-icon-box[data-platform="youtube"]{background:#fff1f1;border-color:rgba(255,0,0,.12)}
+    .contact-icon-box[data-platform="googledrive"]{background:#eef5ff;border-color:rgba(66,133,244,.14)}
+    .contact-left img{width:20px;height:20px;object-fit:contain}
+    .contact-arrow{color:#ad9ab9;font-weight:900;transition:transform .2s ease, color .2s ease}
+    .contact-link:hover .contact-arrow{transform:translateX(2px);color:var(--pink)}
 
     /* Motion system */
-    .topbar{animation:topbarDrop .65s cubic-bezier(.16,1,.3,1) both}
-    .hero h1{animation:heroReveal .75s .12s cubic-bezier(.16,1,.3,1) both}
-    .hero-desc{animation:heroReveal .7s .2s cubic-bezier(.16,1,.3,1) both}
-    .mascot-stage{animation:heroMascotIn .82s .26s cubic-bezier(.16,1,.3,1) both}
-    .status{animation:heroReveal .65s .42s cubic-bezier(.16,1,.3,1) both}
+    .load-progress{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      height:2.5px;
+      z-index:120;
+      pointer-events:none;
+      opacity:0;
+      transition:opacity .35s ease;
+    }
+    .load-progress.is-active{opacity:1}
+    .load-progress-bar{
+      width:100%;
+      height:100%;
+      transform-origin:left center;
+      transform:scaleX(0);
+      background:linear-gradient(90deg,var(--pink),var(--purple),#ff9ec8);
+      box-shadow:0 0 12px rgba(255,145,184,.45);
+      transition:transform .38s cubic-bezier(.22,1,.36,1);
+    }
 
-    @keyframes topbarDrop{from{opacity:0;transform:translate(-50%,-16px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-    @keyframes heroReveal{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-    @keyframes heroMascotIn{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+    .topbar{animation:topbarDrop .52s cubic-bezier(.22,1,.36,1) both}
+    .hero h1{animation:heroReveal .58s .05s cubic-bezier(.22,1,.36,1) both}
+    .hero-desc{animation:heroReveal .54s .11s cubic-bezier(.22,1,.36,1) both}
+    .mascot-stage{animation:heroMascotIn .65s .15s cubic-bezier(.22,1,.36,1) both}
+    .status{animation:heroReveal .52s .22s cubic-bezier(.22,1,.36,1) both}
+
+    @keyframes topbarDrop{from{opacity:0;transform:translate(-50%,-14px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+    @keyframes heroReveal{from{opacity:0;transform:translateY(14px) scale(.988)}to{opacity:1;transform:none}}
+    @keyframes heroMascotIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+    @keyframes contentReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .content-reveal{animation:contentReveal .38s cubic-bezier(.22,1,.36,1) both}
 
     .card{transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease}
     .work-card:hover,.conditional:hover,.file-art:hover,.contact-card:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(92,70,110,.16)}
@@ -1146,18 +1283,17 @@
     .work-list li{opacity:0;transform:translateX(-12px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);transition-delay:var(--item-delay,0ms)}
     .work-card.visible .work-list li{opacity:1;transform:none}
 
-    .sample-card{transition:opacity .18s ease,transform .18s ease,box-shadow .32s ease}
-    .sample-card.sample-exit-left{opacity:0;transform:translateX(-34px) scale(.985)}
-    .sample-card.sample-exit-right{opacity:0;transform:translateX(34px) scale(.985)}
-    .sample-card.sample-enter-right{animation:sampleEnterRight .46s cubic-bezier(.16,1,.3,1)}
-    .sample-card.sample-enter-left{animation:sampleEnterLeft .46s cubic-bezier(.16,1,.3,1)}
-    @keyframes sampleEnterRight{from{opacity:0;transform:translateX(42px) scale(.98)}to{opacity:1;transform:none}}
-    @keyframes sampleEnterLeft{from{opacity:0;transform:translateX(-42px) scale(.98)}to{opacity:1;transform:none}}
-    @keyframes sampleImagePop{from{opacity:0;transform:scale(.94) rotate(-1deg)}to{opacity:1;transform:none}}
-    @keyframes sampleMetaIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    .sample-card{transition:opacity .12s ease,transform .12s ease,box-shadow .28s ease}
+    .sample-card.sample-exit-left{opacity:0;transform:translateX(-24px) scale(.99)}
+    .sample-card.sample-exit-right{opacity:0;transform:translateX(24px) scale(.99)}
+    .sample-card.sample-enter-right{animation:sampleEnterRight .32s cubic-bezier(.16,1,.3,1)}
+    .sample-card.sample-enter-left{animation:sampleEnterLeft .32s cubic-bezier(.16,1,.3,1)}
+    @keyframes sampleEnterRight{from{opacity:0;transform:translateX(28px) scale(.985)}to{opacity:1;transform:none}}
+    @keyframes sampleEnterLeft{from{opacity:0;transform:translateX(-28px) scale(.985)}to{opacity:1;transform:none}}
+    @keyframes sampleImagePop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+    @keyframes sampleMetaIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-    .char-tab{will-change:transform,opacity,filter}
-    .char-tab.active{animation:charActive .36s cubic-bezier(.16,1,.3,1)}
+    .char-tab.active{animation:charActive .28s cubic-bezier(.16,1,.3,1)}
     @keyframes charActive{
       0%{transform:translateY(0) scale(.94)}
       60%{transform:translateY(-4px) scale(1.04)}
@@ -1263,24 +1399,33 @@
     .fade-up{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
     .fade-up.visible{opacity:1;transform:none}
 
-    /* Loading skeletons */
+    /* Refined soft-sheen skeletons (zero icons, calm editorial pulse) */
+    .skeleton-line,
+    .skeleton-box{
+      position:relative;
+      overflow:hidden;
+      background:rgba(255,244,250,.72);
+      border:1px solid rgba(255,255,255,.75);
+    }
     .skeleton-line{
       height:44px;
       border-radius:15px;
-      background:linear-gradient(110deg,rgba(255,240,246,.7) 25%,rgba(255,255,255,.95) 50%,rgba(243,238,255,.7) 75%);
-      background-size:200% 100%;
-      animation:skeletonSweep 1.3s ease-in-out infinite;
     }
     .skeleton-box{
       min-height:220px;
       border-radius:22px;
-      background:linear-gradient(110deg,rgba(255,240,246,.65) 25%,rgba(255,255,255,.92) 50%,rgba(243,238,255,.65) 75%);
-      background-size:200% 100%;
-      animation:skeletonSweep 1.3s ease-in-out infinite;
+    }
+    .skeleton-line::after,
+    .skeleton-box::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      transform:translateX(-100%);
+      background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.78) 50%,transparent 100%);
+      animation:skeletonSweep 1.75s cubic-bezier(.4,0,.2,1) infinite;
     }
     @keyframes skeletonSweep{
-      0%{background-position:100% 0}
-      100%{background-position:-100% 0}
+      100%{transform:translateX(100%)}
     }
 
     /* Review Lightbox */
@@ -1592,156 +1737,41 @@
     }
 
 
-    .img-load-wrap{
-      position:relative;
-      display:block;
-      width:100%;
-      height:100%;
-      overflow:hidden;
-      isolation:isolate;
-      background:transparent;
-    }
-    .img-load-wrap > img[data-fancy-load]{
+    /* Smooth editorial image reveal (no spinner / no icon / zero layout thrashing) */
+    img[data-fancy-load]{
       opacity:0;
-      transition:opacity .38s ease, transform .38s ease, filter .38s ease;
-      will-change:opacity, transform;
+      transform:scale(1.028);
+      transition:opacity .42s cubic-bezier(.22,1,.36,1), transform .48s cubic-bezier(.22,1,.36,1);
     }
-    .img-load-wrap.is-loaded > img[data-fancy-load]{
+    img[data-fancy-load].img-is-ready{
+      opacity:1;
+      transform:none;
+    }
+    img.mascot[data-fancy-load]{
+      opacity:0;
+      transition:opacity .5s cubic-bezier(.22,1,.36,1);
+    }
+    img.mascot[data-fancy-load].img-is-ready{
       opacity:1;
     }
-    .img-load-overlay{
-      position:absolute;
-      inset:0;
-      background:linear-gradient(135deg,#fff1f6 0%,#f4efff 50%,#fff1f6 100%);
-      overflow:hidden;
-      z-index:2;
-      pointer-events:none;
-      transition:opacity .35s ease, visibility .35s ease;
-    }
-    .img-load-overlay::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      transform:translateX(-100%);
-      background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
-      animation:imgShimmer 1.15s linear infinite;
-    }
-    .img-load-wrap.is-loaded .img-load-overlay{
-      opacity:0;
-      visibility:hidden;
-    }
-    @keyframes imgShimmer{
-      100%{transform:translateX(100%)}
-    }
-
-    .char-icon-main > .img-load-wrap{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      border-radius:inherit;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-    .char-icon-main > .img-load-wrap > img[data-fancy-load]{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:50% 50%;
-      margin:auto;
+    .char-icon-main > img[data-fancy-load].img-is-ready{
       transform:scale(1.03);
-      transform-origin:center center;
     }
-    .sample-character-visual > .img-load-wrap{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      border-radius:inherit;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-    .sample-character-visual > .img-load-wrap > img[data-fancy-load]{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:50% 50%;
-      display:block;
-      margin:auto;
+    .sample-character-visual > img[data-fancy-load].img-is-ready{
       transform:scale(1.02);
-      transform-origin:center center;
     }
-    .review .img-load-wrap{
+    .review > img[data-fancy-load]{
       width:100%;
       height:var(--review-media-height);
       flex:0 0 var(--review-media-height);
-      border-radius:22px;
-      background:#f1edf4;
-    }
-    .review .img-load-wrap > img[data-fancy-load]{
-      width:100%;
-      height:100%;
       object-fit:contain;
       object-position:center;
       border-radius:22px;
       background:#f1edf4;
     }
-
-
-    .mascot-pair > .img-load-wrap--mascot{
-      width:50%;
-      max-width:360px;
-      height:auto;
-      max-height:min(380px,38svh);
-      flex:0 1 50%;
-      overflow:visible;
-      isolation:auto;
-      background:transparent;
-      display:flex;
-      align-items:flex-end;
-      justify-content:center;
-      line-height:0;
-    }
-    .mascot-pair > .img-load-wrap--mascot > .mascot{
-      width:100%;
-      max-width:none;
-      max-height:min(380px,38svh);
-    }
-    .img-load-wrap--mascot .img-load-overlay{
-      background:transparent;
-      overflow:visible;
-    }
-    .img-load-wrap--mascot .img-load-overlay::after{
-      content:"";
-      position:absolute;
-      left:50%;
-      top:50%;
-      width:28px;
-      height:28px;
-      inset:auto;
-      margin:-14px 0 0 -14px;
-      border-radius:50%;
-      border:3px solid rgba(255,145,184,.16);
-      border-top-color:rgba(255,145,184,.82);
-      background:none;
-      transform:none;
-      animation:mascotLoadSpin .8s linear infinite;
-    }
-    @keyframes mascotLoadSpin{to{transform:rotate(360deg)}}
-
-    @media (max-width:600px){
-      .mascot-pair > .img-load-wrap--mascot{
-        max-height:min(280px,34svh);
-      }
-      .mascot-pair > .img-load-wrap--mascot > .mascot{
-        max-height:min(280px,34svh);
-      }
+    #works,#files,#pricing,#reviews,#contact{
+      content-visibility:auto;
+      contain-intrinsic-size:auto 540px;
     }
 
 
@@ -1794,6 +1824,7 @@
   </style>
 </head>
 <body>
+  <div class="load-progress" id="loadProgress" aria-hidden="true"><div class="load-progress-bar" id="loadProgressBar"></div></div>
   <div class="noise"></div>
 
   <header class="topbar">
@@ -1844,8 +1875,8 @@
         <div class="mascot-stage">
           <div class="mascot-halo"></div>
           <div id="mascotPair" class="mascot-pair" hidden>
-            <img id="mascotMale" class="mascot male" alt="มาสคอต มาม่าทอด" data-fancy-load>
-            <img id="mascotFemale" class="mascot female" alt="มาสคอต Naritzap" data-fancy-load>
+            <img id="mascotMale" class="mascot male" alt="มาสคอต มาม่าทอด" data-fancy-load fetchpriority="high" decoding="async">
+            <img id="mascotFemale" class="mascot female" alt="มาสคอต Naritzap" data-fancy-load fetchpriority="high" decoding="async">
           </div>
 </div>
 
@@ -1947,7 +1978,11 @@
           <div class="skeleton-line" style="height:78px"></div>
           <div class="skeleton-line" style="height:78px"></div>
         </div>
-        <div class="card commercial fade-up">!! ถ้าใช้เชิงพาณิชย์ X2 !!</div>
+        <div class="card commercial fade-up">
+          <span class="commercial-badge">✦ Commercial Use</span>
+          <div class="commercial-title">งานเชิงพาณิชย์ คิดเรท ×2 จากราคาปกติ</div>
+          <div class="commercial-sub">ครอบคลุมงานโฆษณา เกมจำหน่าย ช่องสร้างรายได้ หรือโปรเจกต์เพื่อธุรกิจและแบรนด์</div>
+        </div>
       </div>
     </section>
 
@@ -1969,8 +2004,40 @@
 
     <section class="section" id="contact">
       <div class="shell">
-        <h2 class="section-title fade-up">ช่องทางการติดต่อ</h2>
-        <p class="section-sub fade-up">กดช่องทางที่สะดวกเพื่อไปยังหน้าโปรไฟล์ของเราได้ทันที</p>
+        <h2 class="section-title fade-up">ขั้นตอน &amp; ช่องทางการติดต่อ</h2>
+        <p class="section-sub fade-up">เริ่มงานง่าย ๆ ใน 4 ขั้นตอน แล้วกดทักหาเราในช่องทางที่สะดวกได้เลย</p>
+
+        <div class="workflow-grid fade-up" aria-label="ขั้นตอนการจ้างงาน">
+          <div class="workflow-step">
+            <span class="workflow-num">01</span>
+            <div class="workflow-step-body">
+              <strong>ส่งบรีฟ &amp; สคริปต์</strong>
+              <span>แจ้งบท โทนเสียง ตัวละคร และการใช้งาน (ส่วนตัว/เชิงพาณิชย์)</span>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <span class="workflow-num">02</span>
+            <div class="workflow-step-body">
+              <strong>ประเมินราคา &amp; ตกลงคิว</strong>
+              <span>ยืนยันเรทราคา กำหนดส่ง และรายละเอียดก่อนเริ่มอัดเสียง</span>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <span class="workflow-num">03</span>
+            <div class="workflow-step-body">
+              <strong>อัดเสียง &amp; ตรวจงาน</strong>
+              <span>ส่งตัวอย่างเสียงให้เช็กอารมณ์ จังหวะ และปรับแก้ตามที่ตกลง</span>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <span class="workflow-num">04</span>
+            <div class="workflow-step-body">
+              <strong>ส่งไฟล์ผ่าน Drive</strong>
+              <span>รับไฟล์ MP3 / WAV ทั้งไฟล์ดิบและไฟล์มิกซ์พร้อมใช้งานทันที</span>
+            </div>
+          </div>
+        </div>
+
         <div id="contactGrid" class="contact-grid">
           <div class="card contact-card"><div class="skeleton-line" style="height:140px"></div></div>
         </div>
@@ -2140,11 +2207,11 @@
       }
     }
 
-    function normalizeImageUrl(url){
+    function normalizeImageUrl(url, size=1200){
       if(!url) return "";
       const u = String(url).trim();
       const driveMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/) || u.match(/[?&]id=([^&]+)/);
-      if(driveMatch) return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1600`;
+      if(driveMatch) return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w${size}`;
       return u;
     }
 
@@ -2384,8 +2451,8 @@
       $("#statusText").textContent = statusValue;
       applyStatusStyle(statusValue);
 
-      const maleUrl = normalizeImageUrl(settingsMap.mascot_male_url || "");
-      const femaleUrl = normalizeImageUrl(settingsMap.mascot_female_url || "");
+      const maleUrl = normalizeImageUrl(settingsMap.mascot_male_url || "", 800);
+      const femaleUrl = normalizeImageUrl(settingsMap.mascot_female_url || "", 800);
       const maleImg = $("#mascotMale");
       const femaleImg = $("#mascotFemale");
       const pair = $("#mascotPair");
@@ -2395,28 +2462,23 @@
         return;
       }
 
-      setupFancyImageLoaders(pair);
       pair.hidden = false;
 
       const bindMascotImg = (img, url) => {
-        const wrap = img.closest(".img-load-wrap") || img;
         if(!url){
-          wrap.hidden = true;
+          img.hidden = true;
           return;
         }
-        wrap.hidden = false;
+        img.hidden = false;
         if(img.getAttribute("src") === url && img.complete && img.naturalWidth > 0){
           markImageLoaded(img);
           return;
         }
-        wrap.classList.remove("is-loaded");
+        img.classList.remove("img-is-ready");
         img.onload = () => markImageLoaded(img);
         img.onerror = () => {
-          wrap.hidden = true;
-          markImageLoaded(img);
-          const maleWrap = maleImg.closest(".img-load-wrap") || maleImg;
-          const femaleWrap = femaleImg.closest(".img-load-wrap") || femaleImg;
-          if(maleWrap.hidden && femaleWrap.hidden) pair.hidden = true;
+          img.hidden = true;
+          if(maleImg.hidden && femaleImg.hidden) pair.hidden = true;
         };
         img.src = url;
       };
@@ -2502,7 +2564,7 @@
       rail.innerHTML = list.map((s,i) => {
         const characters = sampleCharacters(s);
         const firstCharacter = characters[0] || {name:"ตัวละคร", image:""};
-        const src = normalizeImageUrl(firstCharacter.image);
+        const src = normalizeImageUrl(firstCharacter.image, 240);
         const extra = Math.max(0, characters.length - 1);
         const iconName = String(s.icon_name || s.project_name || `ตัวอย่าง ${i+1}`).trim();
         const countText = characters.length > 1 ? `${characters.length} ตัว` : "";
@@ -2513,7 +2575,7 @@
             <span class="char-icon-wrap">
               <span class="char-icon-main">
                 ${src
-                  ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(firstCharacter.name || iconName)}" data-fancy-load>`
+                  ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(firstCharacter.name || iconName)}" loading="lazy" decoding="async" data-fancy-load>`
                   : initial}
               </span>
               ${extra ? `<span class="char-icon-badge">+${extra}</span>` : ""}
@@ -2554,7 +2616,7 @@
       if(state.characterCardIndex < 0) state.characterCardIndex = safeCharacters.length - 1;
 
       const activeCharacter = safeCharacters[state.characterCardIndex];
-      const activeImage = normalizeImageUrl(activeCharacter.image);
+      const activeImage = normalizeImageUrl(activeCharacter.image, 800);
 
       card.innerHTML = `
         <div class="sample-character-pane">
@@ -2564,7 +2626,7 @@
             <div class="sample-character-card">
               <div class="sample-character-visual">
                 ${activeImage
-                  ? `<img src="${escapeHtml(activeImage)}" alt="${escapeHtml(activeCharacter.name)}" data-fancy-load>`
+                  ? `<img src="${escapeHtml(activeImage)}" alt="${escapeHtml(activeCharacter.name)}" decoding="async" data-fancy-load>`
                   : `<div class="placeholder-person sample-character-placeholder">🎤</div>`}
               </div>
               <div class="sample-character-name">${escapeHtml(activeCharacter.name || `ตัวละคร ${state.characterCardIndex + 1}`)}</div>
@@ -2631,14 +2693,14 @@
       if(state.characterCardIndex < 0) state.characterCardIndex = safeCharacters.length - 1;
 
       const activeCharacter = safeCharacters[state.characterCardIndex];
-      const activeImage = normalizeImageUrl(activeCharacter.image);
+      const activeImage = normalizeImageUrl(activeCharacter.image, 800);
       const characterCard = $(".sample-character-card");
 
       if(characterCard){
         characterCard.innerHTML = `
           <div class="sample-character-visual">
             ${activeImage
-              ? `<img src="${escapeHtml(activeImage)}" alt="${escapeHtml(activeCharacter.name)}" data-fancy-load>`
+              ? `<img src="${escapeHtml(activeImage)}" alt="${escapeHtml(activeCharacter.name)}" decoding="async" data-fancy-load>`
               : `<div class="placeholder-person sample-character-placeholder">🎭</div>`}
           </div>
           <div class="sample-character-name">${escapeHtml(activeCharacter.name || `ตัวละคร ${state.characterCardIndex + 1}`)}</div>
@@ -2676,7 +2738,8 @@
         "sample-exit-right",
         "sample-enter-left",
         "sample-enter-right",
-        "sample-mobile-swap"
+        "sample-mobile-swap",
+        "content-reveal"
       );
     }
 
@@ -2709,11 +2772,11 @@
           if(revision !== sampleTransitionRevision) return;
           card.classList.remove(enterClass);
           sampleTransitionLock = false;
-        }, 470);
+        }, 330);
 
         const activeTab = $(".char-tab.active");
         activeTab?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
-      }, 170);
+      }, 115);
     }
 
     function moveSample(delta){
@@ -2800,11 +2863,11 @@
       state.reviews = orderBy(rows.filter(r => active(r.active)));
       const track = $("#reviewTrack");
       track.innerHTML = state.reviews.map((r,i) => {
-        const src = normalizeImageUrl(r.image_url);
+        const src = normalizeImageUrl(r.image_url, 900);
         return `
           <article class="card review" data-review-index="${i}" tabindex="0" role="button" aria-label="ขยายดูรีวิวลูกค้า ${i+1}">
             ${src
-              ? `<span class="review-zoom-hint" aria-hidden="true">⤢</span><img src="${escapeHtml(src)}" alt="รีวิวลูกค้า ${i+1}" data-fancy-load>`
+              ? `<span class="review-zoom-hint" aria-hidden="true">⤢</span><img src="${escapeHtml(src)}" alt="รีวิวลูกค้า ${i+1}" loading="lazy" decoding="async" data-fancy-load>`
               : `<div style="height:var(--review-media-height);flex:0 0 var(--review-media-height);border-radius:22px;background:linear-gradient(135deg,#fff0f6,#eee9ff);display:grid;place-items:center;color:#9d8ba8;padding:24px;text-align:center">ใส่ลิงก์รูปรีวิวในแท็บ REVIEWS</div>`}
             ${r.caption ? `<div class="caption">${escapeHtml(r.caption)}</div>` : ""}
           </article>
@@ -2842,7 +2905,7 @@
       if(!items.length) return;
       lightboxIndex = (lightboxIndex + items.length) % items.length;
       const current = items[lightboxIndex];
-      $("#lightboxImg").src = normalizeImageUrl(current.image_url);
+      $("#lightboxImg").src = normalizeImageUrl(current.image_url, 1600);
       $("#lightboxImg").alt = current.caption || `รีวิวลูกค้า ${lightboxIndex + 1}`;
       $("#lightboxCaption").textContent = current.caption || "";
       $("#lightboxCounter").textContent = `${lightboxIndex + 1} / ${items.length}`;
@@ -2896,10 +2959,13 @@
               const url = safeUrl(l.url);
               const href = url || "#contact";
               const externalAttrs = url ? ` target="_blank" rel="noopener noreferrer"` : "";
+              const pKey = platformKey(l.platform || l.label);
               return `
                 <a class="contact-link" href="${escapeHtml(href)}"${externalAttrs}>
                   <span class="contact-left">
-                    <img src="${platformIcon(l.platform || l.label)}" alt="">
+                    <span class="contact-icon-box" data-platform="${escapeHtml(pKey)}">
+                      <img src="${platformIcon(l.platform || l.label)}" alt="" loading="lazy" decoding="async">
+                    </span>
                     <span>${escapeHtml(l.label || l.platform)}</span>
                   </span>
                   <span class="contact-arrow">↗</span>
@@ -3051,8 +3117,8 @@
             if(revision !== sampleTransitionRevision) return;
             card.classList.remove("sample-enter-right");
             sampleTransitionLock = false;
-          }, 470);
-        }, 170);
+          }, 330);
+        }, 115);
       }));
 
       $("#prevSample").addEventListener("click", ()=>moveSample(-1));
@@ -3097,6 +3163,52 @@
       lightbox?.addEventListener("click", e => {
         if(e.target === lightbox) closeReviewLightbox();
       });
+
+      // Touch swipe บน Lightbox และการ์ดตัวละคร
+      let lbTouchX = 0;
+      lightbox?.addEventListener("touchstart", e => {
+        if(e.touches.length === 1) lbTouchX = e.touches[0].clientX;
+      }, {passive:true});
+      lightbox?.addEventListener("touchend", e => {
+        if(!lbTouchX || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - lbTouchX;
+        lbTouchX = 0;
+        if(Math.abs(dx) > 48){
+          lightboxIndex += dx < 0 ? 1 : -1;
+          updateLightboxContent();
+        }
+      }, {passive:true});
+
+      let sampleTouchX = 0;
+      const sampleCardEl = $("#sampleCard");
+      sampleCardEl?.addEventListener("touchstart", e => {
+        if(e.touches.length === 1 && e.target.closest(".sample-character-visual")){
+          sampleTouchX = e.touches[0].clientX;
+        }
+      }, {passive:true});
+      sampleCardEl?.addEventListener("touchend", e => {
+        if(!sampleTouchX || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sampleTouchX;
+        sampleTouchX = 0;
+        if(Math.abs(dx) > 44) moveCharacterCard(dx < 0 ? 1 : -1);
+      }, {passive:true});
+
+      // Active Scroll-Spy สำหรับเมนูหลัก
+      const navLinks = $$(".nav a[href^='#']");
+      const spySections = navLinks
+        .map(a => $(a.getAttribute("href")))
+        .filter(Boolean);
+      if("IntersectionObserver" in window && spySections.length){
+        const spyObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){
+              const id = `#${entry.target.id}`;
+              navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === id));
+            }
+          });
+        }, { rootMargin:"-35% 0px -55% 0px", threshold:0 });
+        spySections.forEach(sec => spyObserver.observe(sec));
+      }
 
       document.addEventListener("keydown", e => {
         if(lightbox && !lightbox.hidden){
@@ -3152,11 +3264,10 @@
       if(!img || !img.closest(".review")) return;
 
       const card = img.closest(".review");
-      const wrap = img.closest(".img-load-wrap");
-      if(!card || !wrap || !img.naturalWidth || !img.naturalHeight) return;
+      if(!card || !img.naturalWidth || !img.naturalHeight) return;
 
       const ratio = img.naturalWidth / img.naturalHeight;
-      const mediaHeight = parseFloat(getComputedStyle(wrap).height) || 300;
+      const mediaHeight = img.clientHeight || (window.innerWidth <= 600 ? 240 : 300);
 
       // ให้ความกว้างอิงสัดส่วนจริงของรูป
       // แต่มีเพดานเพื่อไม่ให้ภาพ panorama ยาวผิดปกติจนใช้งาน carousel ลำบาก
@@ -3184,8 +3295,6 @@
 
     function markImageLoaded(img){
       if(!img) return;
-      const wrap = img.closest(".img-load-wrap");
-      if(wrap) wrap.classList.add("is-loaded");
       img.classList.add("img-is-ready");
       syncReviewCardSize(img);
     }
@@ -3194,35 +3303,10 @@
       if(!img || img.dataset.loaderBound === "true") return;
       img.dataset.loaderBound = "true";
 
-      const parent = img.parentNode;
-      if(!parent) return;
-
-      const wrapper = document.createElement("span");
-      wrapper.className = "img-load-wrap";
-      if(img.classList.contains("mascot")){
-        wrapper.classList.add("img-load-wrap--mascot");
-      }
-
-      const overlay = document.createElement("span");
-      overlay.className = "img-load-overlay";
-
-      const inlineDisplay = getComputedStyle(img).display;
-      if(inlineDisplay === "inline") wrapper.style.display = "inline-block";
-
-      const borderRadius = getComputedStyle(img).borderRadius;
-      if(borderRadius && borderRadius !== "0px"){
-        wrapper.style.borderRadius = borderRadius;
-        overlay.style.borderRadius = borderRadius;
-      }
-
-      parent.insertBefore(wrapper, img);
-      wrapper.appendChild(img);
-      wrapper.appendChild(overlay);
-
       const reveal = () => markImageLoaded(img);
 
       if(img.getAttribute("src") && img.complete && img.naturalWidth > 0){
-        requestAnimationFrame(reveal);
+        reveal();
       }else{
         img.addEventListener("load", reveal, { once:true });
         img.addEventListener("error", reveal, { once:true });
@@ -3233,11 +3317,11 @@
       $$("img[data-fancy-load]", scope).forEach(wrapLoadableImage);
     }
 
-    const CACHE_KEY = `vc_sheet_cache_${SHEET_ID || "default"}`;
+    const CACHE_KEY = `vc_sheet_cache_v2_${SHEET_ID || "default"}`;
 
     function readSheetCache(){
       try{
-        const raw = sessionStorage.getItem(CACHE_KEY);
+        const raw = localStorage.getItem(CACHE_KEY);
         if(!raw) return null;
         const parsed = JSON.parse(raw);
         if(!parsed || typeof parsed !== "object" || !parsed.data) return null;
@@ -3249,20 +3333,8 @@
 
     function writeSheetCache(data){
       try{
-        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
       }catch(_){ }
-    }
-
-    function applyAllData(data){
-      state.samples = data.samples;
-      renderMascot(data.settings);
-      renderWorkTypes(data.workTypes);
-      renderSamples();
-      renderPricing(data.pricing);
-      renderReviews(data.reviews);
-      renderContacts(data.contacts);
-      setupFancyImageLoaders();
-      setupRevealObserver();
     }
 
     async function init(){
@@ -3277,34 +3349,81 @@
             el.classList.add("visible");
           }
         });
-      }, 700);
+      }, 600);
 
-      // แสดงข้อมูลจาก sessionStorage cache ทันทีถ้ามี (stale-while-revalidate)
-      const cached = readSheetCache();
-      let cachedSignature = "";
-      if(cached){
-        cachedSignature = JSON.stringify(cached);
-        applyAllData(cached);
-      }
+      // แสดงข้อมูลจาก localStorage cache ทันทีใน 0ms ถ้าเคยเข้าชมแล้ว
+      const cached = readSheetCache() || {};
+      const renderedSig = {};
 
-      const [
-        settings, workTypes, samples, pricing, reviews, contacts
-      ] = await Promise.all([
-        loadTab(TABS.settings, fallback.settings),
-        loadTab(TABS.workTypes, fallback.workTypes),
-        loadTab(TABS.samples, fallback.samples),
-        loadTab(TABS.pricing, fallback.pricing),
-        loadTab(TABS.reviews, fallback.reviews),
-        loadTab(TABS.contacts, fallback.contacts)
-      ]);
+      const applySection = (key, rows, renderer) => {
+        const sig = JSON.stringify(rows);
+        if(renderedSig[key] === sig) return false;
+        renderedSig[key] = sig;
+        renderer(rows);
+        setupRevealObserver();
+        return true;
+      };
 
-      const freshData = { settings, workTypes, samples, pricing, reviews, contacts };
-      const freshSignature = JSON.stringify(freshData);
+      const loadProgress = $("#loadProgress");
+      const loadProgressBar = $("#loadProgressBar");
+      const setProgress = (ratio, active) => {
+        if(!loadProgress || !loadProgressBar) return;
+        if(active){
+          loadProgress.classList.add("is-active");
+          loadProgressBar.style.transform = `scaleX(${Math.max(0.08, Math.min(1, ratio))})`;
+        }else{
+          loadProgressBar.style.transform = "scaleX(1)";
+          setTimeout(() => loadProgress.classList.remove("is-active"), 220);
+        }
+      };
+
+      const renderers = {
+        settings: rows => renderMascot(rows),
+        workTypes: rows => renderWorkTypes(rows),
+        samples: rows => {
+          state.samples = rows;
+          renderSamples();
+          $("#sampleCard")?.classList.add("content-reveal");
+        },
+        pricing: rows => {
+          renderPricing(rows);
+          $("#priceGrid")?.classList.add("content-reveal");
+        },
+        reviews: rows => renderReviews(rows),
+        contacts: rows => {
+          renderContacts(rows);
+          $("#contactGrid")?.classList.add("content-reveal");
+        }
+      };
+
+      // เรนเดอร์จาก cache ทันที (ถ้ามี)
+      let hadCache = false;
+      Object.keys(renderers).forEach(key => {
+        if(Array.isArray(cached[key]) && cached[key].length){
+          hadCache = true;
+          applySection(key, cached[key], renderers[key]);
+        }
+      });
+
+      // แสดงแถบ progress บาง ๆ ด้านบนเฉพาะรอบที่ยังไม่มีแคช
+      const keys = Object.keys(renderers);
+      let completed = 0;
+      if(!hadCache) setProgress(0.14, true);
+
+      // โหลดทุกแท็บแบบ Progressive: แท็บไหนมาก่อน เรนเดอร์ทันที ไม่ต้องรอครบ 6 แท็บ
+      const freshData = { ...cached };
+      const tasks = keys.map(key =>
+        loadTab(TABS[key], fallback[key]).then(rows => {
+          freshData[key] = rows;
+          applySection(key, rows, renderers[key]);
+          completed++;
+          if(!hadCache) setProgress(0.14 + (completed / keys.length) * 0.86, true);
+        })
+      );
+
+      await Promise.all(tasks);
+      if(!hadCache) setProgress(1, false);
       writeSheetCache(freshData);
-
-      if(freshSignature !== cachedSignature){
-        applyAllData(freshData);
-      }
     }
 
     init().catch(err => {
